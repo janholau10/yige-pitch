@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《一格》提案 V3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a Hong Kong film pitch for investors and the tourism board; cinematic, warm, exact
+   IDEA the deck is a reel: every story a frame with sprockets, grain and a slow camera move
+   PICTURE six concept stills, one per story; a life-line of six frames; typographic poster cards for the classics
+   COLOUR night jade, film cream, booth red, lamp amber; Wong Kar-wai green, amber, red
+   TYPE Noto Serif SC 900 set vertically like HK film posters; Noto Sans SC for reading
+   LAYOUT one idea per screen; story pages = still left, reading column right; phone: still, title, text */
+:root{color-scheme:dark;--night:#0c1613;--jade:#12342b;--deep:#081210;--cream:#efe6d2;--paper:#f3ecdc;--ink:#13201c;--red:#c4352b;--amber:#d6a24a;--tea:#b98352;--film:#1a1612;--mint:#86d3bd;--mute:rgba(239,230,210,.68)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--night);color:var(--cream);font:16px/1.75 "Noto Sans SC",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+.grain{position:fixed;inset:-50%;background:url(img/grain.png);opacity:.075;pointer-events:none;z-index:20;mix-blend-mode:overlay;animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.deck{height:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;height:100%;scroll-snap-align:start;overflow:hidden auto;padding:clamp(52px,8vh,92px) max(6vw,20px) 112px;display:grid;align-content:center;position:relative;isolation:isolate}
+.sp::before,.sp::after{content:"";position:absolute;left:0;right:0;height:9px;background:repeating-linear-gradient(90deg,transparent 0 20px,var(--hole) 20px 36px);opacity:.5;pointer-events:none}
+.sp::before{top:14px}.sp::after{bottom:14px}
+.dk{background:var(--night);--hole:#21312c}
+.jd{background:var(--jade);--hole:#0b231d}
+.cr{background:var(--paper);color:var(--ink);--hole:#d8ccb2;--mute:rgba(19,32,28,.66)}
+.w{max-width:1240px;margin:0 auto;width:100%}
+h1,h2,h3,h4{font-family:"Noto Serif SC",serif;font-weight:900;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,3.8vw,50px);line-height:1.22;margin-bottom:.5em}
+h3{font-size:20px;line-height:1.35;margin-bottom:.3em}
+p{margin:0 0 .85em;max-width:36em}
+.lead{font-size:clamp(18px,1.9vw,22px);line-height:1.7}
+.q{font-family:"Noto Serif SC",serif;font-weight:600;color:var(--amber)}
+.cr .q{color:var(--red)}
+.mute{color:var(--mute)}
+.lab{font-size:13px;letter-spacing:.06em;color:var(--amber);font-weight:700;margin-bottom:.4em}
+.cr .lab{color:var(--red)}
+/* cover */
+.cover{background:radial-gradient(ellipse at 72% 42%,#1d3b31 0,var(--night) 62%)}
+.cover-img{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.cover-img img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:.62}
+.cover-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,22,19,.92) 0,rgba(12,22,19,.25) 38%,rgba(12,22,19,.2) 62%,rgba(12,22,19,.85) 100%),linear-gradient(0deg,rgba(12,22,19,.95) 0,transparent 40%)}
+.s.on .cover-img img{animation:kb 20s ease-out both}
+.beam{position:absolute;inset:0;z-index:-1;background:conic-gradient(from 200deg at 0% 28%,transparent 0deg,rgba(255,232,186,.15) 13deg,transparent 28deg);animation:sweep 10s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+.vt{writing-mode:vertical-rl;font:900 clamp(96px,15vw,210px)/1 "Noto Serif SC",serif;letter-spacing:.04em;margin:0}
+.cover .vt{position:absolute;right:max(8vw,24px);top:clamp(52px,10vh,104px)}
+.cover .vt small{display:block;font-size:.15em;font-weight:600;color:var(--amber);margin-inline-start:.7em;letter-spacing:.24em}
+.cover .tag{position:absolute;left:max(6vw,20px);top:clamp(64px,13vh,130px);max-width:28em}
+.strip{position:absolute;left:0;right:0;bottom:100px;overflow:hidden;background:var(--film);padding:16px 0}
+.strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:7px;background:repeating-linear-gradient(90deg,transparent 0 12px,#55493e 12px 24px)}
+.strip::before{top:4px}.strip::after{bottom:4px}
+.reel{display:flex;gap:12px;width:max-content;animation:roll 64s linear infinite}
+.reel span{flex:none;width:148px;height:86px;display:grid;place-items:center;background:linear-gradient(160deg,#3a2c22,#1f160f);color:var(--tea);font:600 19px "Noto Serif SC",serif;border-radius:2px}
+.reel span:nth-child(4n+2){background:linear-gradient(160deg,#b98352,#754b2a);color:var(--film)}
+@keyframes roll{to{transform:translateX(-50%)}}
+/* love letter */
+.letter{max-width:1080px;margin:0 auto;width:100%}
+.letter .pre{font:600 clamp(17px,1.6vw,20px)/1.6 "Noto Serif SC",serif;color:var(--mute);max-width:none}
+.frames{list-style:none;margin:1.4em 0 1.6em;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.frames li{padding:18px 16px 16px;display:grid;gap:10px;align-content:space-between;border-left:1px solid #d3c6aa}
+.frames li:first-child{border-left:0;padding-left:0}
+.frames b{font:900 clamp(16px,1.45vw,20px)/1.45 "Noto Serif SC",serif}
+.frames span{font-size:13px;color:var(--red);letter-spacing:.04em}
+.pwall{margin:1.4em calc(-1 * max(6vw,20px)) 1.6em;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.pw-track{display:flex;gap:14px;width:max-content;animation:roll 70s linear infinite}
+.pw-track img{height:clamp(150px,22vh,230px);aspect-ratio:2/3;object-fit:cover;border-radius:2px;box-shadow:0 10px 24px rgba(19,32,28,.28);filter:sepia(.12) saturate(.92)}
+.pw-track img:nth-child(odd){transform:rotate(-1.2deg)}.pw-track img:nth-child(even){transform:rotate(1deg) translateY(8px)}
+.letter .after{font-size:clamp(16px,1.5vw,18px);color:var(--mute);margin:0 0 .3em}
+.letter .big{font:900 clamp(44px,6.4vw,92px)/1.18 "Noto Serif SC",serif;margin:0;letter-spacing:.01em}
+.letter .big em{font-style:normal;color:var(--red)}
+/* project */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:1.4em;border-top:1px solid rgba(239,230,210,.25);padding-top:1.4em}
+.three h3{font-size:clamp(20px,1.9vw,26px);margin:.35em 0 .4em}
+.three p{font-size:15px}
+.tag2{display:inline-block;font-size:12px;letter-spacing:.2em;color:var(--night);background:var(--amber);padding:2px 8px;border-radius:2px}
+/* genres */
+.genres{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:1.2em}
+.gc{background:var(--film);border-radius:3px;padding:18px 14px 16px;display:grid;gap:8px;align-content:start;position:relative;overflow:hidden}
+.gc::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c)}
+.gc h3{font-size:22px;color:var(--cream)}
+.gc .sp2{font-size:14px;color:var(--amber)}
+.gc ul{list-style:none;margin:4px 0 0;padding:0;font-size:13px;color:var(--mute);line-height:1.6}
+/* life line */
+.life{position:relative;margin-top:2em}
+.life .rail{position:absolute;left:0;right:0;top:38px;height:2px;background:rgba(239,230,210,.18)}
+.life .rail i{display:block;height:100%;width:100%;background:var(--amber);transform-origin:left}
+.nodes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;position:relative}
+.node{text-align:left}
+.node .dot{position:relative;width:100%;aspect-ratio:16/10;background:var(--film) center/cover;border-radius:2px;margin-bottom:14px;overflow:hidden;box-shadow:0 0 0 6px var(--film),0 10px 26px rgba(0,0,0,.45)}
+.node .dot::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,14,12,.78),rgba(8,14,12,0) 60%)}
+.node .dot b{position:absolute;left:10px;bottom:4px;font:900 30px/1.2 "Noto Serif SC",serif;color:var(--amber)}
+.life{padding-top:30px}
+.life .rail{top:0}
+.node::before{content:"";display:block;width:9px;height:9px;border-radius:50%;background:var(--amber);margin:-34px 0 25px;box-shadow:0 0 0 4px var(--night)}
+.filmrow{max-width:100%;display:flex;gap:10px;justify-content:center;margin-bottom:2.2em;padding:12px 14px;background:var(--film);position:relative}
+.filmrow::before,.filmrow::after{content:"";position:absolute;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,transparent 0 10px,#55493e 10px 20px)}
+.filmrow::before{top:3px}.filmrow::after{bottom:3px}
+.filmrow i{display:block;width:clamp(70px,9vw,132px);aspect-ratio:16/10;background:center/cover;filter:saturate(.85) brightness(.9)}
+.node h3{font-size:19px}
+.node .for{font-size:14px;color:var(--amber)}
+.node p{font-size:14px;color:var(--mute);margin:0}
+/* persona */
+.pgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}
+.cols ul{margin:0;padding-left:1.1em;font-size:15px}
+.cols li{margin-bottom:.25em}
+.rope{display:block;width:100%;height:36px;margin:.1em 0 .6em}
+/* story */
+.story{padding:0;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-template-rows:minmax(100%,auto);align-content:stretch;background:var(--night)}
+.still{position:relative;overflow:hidden;background:var(--c,#1b2a25)}
+.still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:var(--o,50% 50%)}
+.collage .cg{position:absolute;inset:0;display:grid;grid-template-rows:1fr 1fr 1.25fr;gap:4px;background:var(--night)}
+.collage .cg img{position:relative;inset:auto;width:100%;height:100%;object-fit:cover;min-height:0}
+.still::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(6,12,10,.82) 0,rgba(6,12,10,.05) 46%),linear-gradient(90deg,transparent 80%,rgba(6,12,10,.55))}
+.still::after{content:"";position:absolute;top:0;bottom:0;right:10px;width:12px;z-index:2;background:repeating-linear-gradient(180deg,transparent 0 18px,rgba(12,22,19,.85) 18px 32px);opacity:.75}
+.still .num{position:absolute;left:max(4vw,20px);bottom:clamp(96px,13vh,132px);z-index:3;font:900 clamp(110px,13vw,190px)/.9 "Noto Serif SC",serif;color:transparent;-webkit-text-stroke:1.5px rgba(239,230,210,.8)}
+.still .gen{position:absolute;left:max(4vw,20px);bottom:clamp(60px,8vh,90px);z-index:3;font-size:14px;letter-spacing:.08em;color:var(--cream)}
+.still .ttl{position:absolute;right:42px;top:clamp(40px,7vh,72px);z-index:3;writing-mode:vertical-rl;font:900 clamp(40px,4.6vw,66px)/1.1 "Noto Serif SC",serif;letter-spacing:.06em;text-shadow:0 2px 20px rgba(0,0,0,.5)}
+.copy{padding:clamp(44px,7vh,80px) max(4vw,20px) 108px clamp(28px,3.4vw,52px);display:grid;align-content:center;gap:14px}
+.copy .hook{font:600 clamp(20px,2vw,25px)/1.5 "Noto Serif SC",serif;color:var(--cream);margin:0}
+.duo{font-size:14px;color:var(--mute)}
+.duo b{color:var(--cream);font-weight:700}
+.copy .body{font-size:15px;line-height:1.8;color:rgba(239,230,210,.86);max-width:40em;margin:0}
+.meta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:start;border-top:1px solid rgba(239,230,210,.16);padding-top:16px;margin-top:4px}
+.mleft{display:grid;gap:14px}
+.bh{font-size:12px;letter-spacing:.22em;color:var(--amber);font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.bh::before{content:"";width:14px;height:1.5px;background:var(--amber)}
+.refs{display:flex;gap:8px}
+.pc{margin:0;width:64px;display:grid;gap:5px;transition:transform .25s}
+.pc img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:2px;box-shadow:0 6px 16px rgba(0,0,0,.45);background:var(--film)}
+.pc:hover{transform:translateY(-3px)}
+.pc figcaption{font:600 11px/1.3 "Noto Serif SC",serif;color:var(--cream);text-align:center}
+.pc figcaption small{display:block;font:400 10px system-ui;color:var(--mute)}
+.hk{display:flex;flex-wrap:wrap;gap:8px}
+.hk span{font-size:13px;border:1px solid rgba(214,162,74,.55);color:var(--cream);padding:4px 10px;border-radius:2px;line-height:1.5}
+.hk span b{color:var(--amber);font-weight:700;margin-right:4px}
+.see{font-size:14px;line-height:1.75;color:rgba(239,230,210,.86);margin:0;max-width:34em}
+/* matrix */
+.mx{width:100%;border-collapse:collapse;margin-top:1.2em;font-size:15px}
+.mx th,.mx td{padding:10px 8px;border-bottom:1px solid #d8ccb2;text-align:center}
+.mx th:first-child,.mx td:first-child{text-align:left;font-weight:700}
+.mx thead th{font:600 15px "Noto Serif SC",serif;color:var(--red)}
+.mx td i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--red)}
+.mx td i.o{background:transparent;border:1.5px solid var(--tea)}
+.scroll{overflow-x:auto}
+/* ask */
+.asks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:1.2em}
+.asks div{border-top:3px solid var(--amber);padding-top:14px}
+.closing{text-align:center;justify-items:center;background:radial-gradient(ellipse at 50% 45%,#1d3b31 0,var(--night) 66%)}
+.closing h1{font-size:clamp(76px,11vw,150px);line-height:1}
+/* nav */
+.nav{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:rgba(9,17,15,.84);color:var(--cream);border-radius:999px;padding:5px;z-index:25;backdrop-filter:blur(6px)}
+.nav button{appearance:none;border:0;background:transparent;color:inherit;font:700 20px/1 system-ui;width:44px;height:44px;border-radius:50%;cursor:pointer}
+.nav button:hover{background:rgba(239,230,210,.14)}
+.nav button:focus-visible{outline:2px solid var(--amber)}
+.nav span{font-size:14px;min-width:4.6em;text-align:center;font-variant-numeric:tabular-nums}
+/* motion */
+.s:not(.on) .rv{opacity:0}
+.s.on .rv{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.s.on .d1{animation-delay:.15s}.s.on .d2{animation-delay:.3s}.s.on .d3{animation-delay:.45s}.s.on .d4{animation-delay:.6s}.s.on .d5{animation-delay:.75s}.s.on .d6{animation-delay:.9s}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+.s.on .vt.rv,.s.on .ttl.rv{animation:vin 1.4s cubic-bezier(.2,.7,.2,1) .15s both}
+@keyframes vin{from{opacity:0;transform:translateY(-28px);letter-spacing:.3em}}
+.s.on .kb{animation:kb 18s ease-out both}
+@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1.02)}}
+.s.on .kbi{animation:kbi 18s ease-out both}
+@keyframes kbi{from{transform:scale(1.02)}to{transform:scale(1.15)}}
+.s.on .pan{animation:pan 22s linear both}
+@keyframes pan{from{transform:scale(1.18) translateX(-6%)}to{transform:scale(1.18) translateX(6%)}}
+.s.on .life .rail i{animation:grow 2.6s cubic-bezier(.5,0,.2,1) .3s both}
+@keyframes grow{from{transform:scaleX(0)}}
+.s.on .num{animation:numin 1.6s cubic-bezier(.2,.7,.2,1) .3s both}
+@keyframes numin{from{opacity:0;transform:translateX(-30px)}}
+.rope path{stroke-dasharray:1400}
+.s.on .rope path{animation:draw 2.4s ease-out .3s both}
+@keyframes draw{from{stroke-dashoffset:1400}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.s:not(.on) .rv{opacity:1}}
+@media(max-width:1100px){.genres{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){
+ .s{align-content:start}
+ .s.closing{align-content:center}
+ .story{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;overflow-y:auto;align-content:start}
+ .still{min-height:56vh}
+ .copy{padding:28px max(6vw,20px) 110px}
+ .pgrid,.three,.asks,.meta{grid-template-columns:minmax(0,1fr)}
+ .frames{grid-template-columns:minmax(0,1fr)}
+ .frames li{border-left:0;border-top:1px solid #d3c6aa;padding:12px 0;grid-template-columns:1fr auto;align-items:baseline}
+ .frames li:first-child{border-top:0}
+ .nodes{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+ .life .rail,.node::before{display:none}
+ .life{padding-top:0}
+ .filmrow{gap:6px;padding:10px 8px}
+ .cover .vt{font-size:clamp(84px,24vw,140px)}
+ .cover .tag{top:auto;bottom:230px;max-width:none;right:max(6vw,20px)}
+}
+@media(max-width:520px){.genres{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}body{font-size:15px}.mx{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<main class="deck" id="deck">
+
+<section class="s cover" aria-label="封面">
+  <div class="cover-img" aria-hidden="true"><img src="img/reel.jpg" alt=""></div>
+  <div class="beam" aria-hidden="true"></div>
+  <h1 class="vt rv">一格<small>李昊 × 香港回归三十周年</small></h1>
+  <div class="tag">
+    <p class="lead rv d2">一个阿昊，六种港片，一段人生。</p>
+    <p class="mute rv d3">李昊专辑 · 六支电影短片式 MV<br>创意提案 · 2027</p>
+  </div>
+  <div class="strip rv d4"><div class="reel" id="reel"></div></div>
+</section>
+
+<section class="s cr sp" aria-label="港片情书">
+  <div class="letter">
+    <p class="pre rv">几代内地观众认识香港，是从一盘录像带、一张影碟、一首粤语歌开始的。</p>
+    <div class="pwall rv d1" aria-hidden="true"><div class="pw-track"><img src="img/poster/yxbs.jpg" alt=""><img src="img/poster/tryq.jpg" alt=""><img src="img/poster/cqsl.jpg" alt=""><img src="img/poster/dxsx.jpg" alt=""><img src="img/poster/wjd.jpg" alt=""><img src="img/poster/az.jpg" alt=""><img src="img/poster/tmm.jpg" alt=""><img src="img/poster/qh.jpg" alt=""><img src="img/poster/dlts.jpg" alt=""><img src="img/poster/ghz.jpg" alt=""><img src="img/poster/wjkm.jpg" alt=""><img src="img/poster/tsw.jpg" alt=""><img src="img/poster/syst.jpg" alt=""><img src="img/poster/tj.jpg" alt=""><img src="img/poster/zom.jpg" alt=""><img src="img/poster/gz.jpg" alt=""><img src="img/poster/az2.jpg" alt=""><img src="img/poster/shss.jpg" alt=""><img src="img/poster/yxbs.jpg" alt=""><img src="img/poster/tryq.jpg" alt=""><img src="img/poster/cqsl.jpg" alt=""><img src="img/poster/dxsx.jpg" alt=""><img src="img/poster/wjd.jpg" alt=""><img src="img/poster/az.jpg" alt=""><img src="img/poster/tmm.jpg" alt=""><img src="img/poster/qh.jpg" alt=""><img src="img/poster/dlts.jpg" alt=""><img src="img/poster/ghz.jpg" alt=""><img src="img/poster/wjkm.jpg" alt=""><img src="img/poster/tsw.jpg" alt=""><img src="img/poster/syst.jpg" alt=""><img src="img/poster/tj.jpg" alt=""><img src="img/poster/zom.jpg" alt=""><img src="img/poster/gz.jpg" alt=""><img src="img/poster/az2.jpg" alt=""><img src="img/poster/shss.jpg" alt=""></div></div>
+    <p class="rv d2 after">这些电影，我们记了几十年。2027 年，香港回归三十周年。</p>
+    <h2 class="big rv d3">我们想给香港电影，<br>写一封<em>情书</em>。</h2>
+  </div>
+</section>
+
+<section class="s dk sp">
+  <div class="w">
+    <div class="lab rv">项目是什么</div>
+    <h2 class="rv d1">六种不同类型的香港故事，<br>串成一个人的一生。</h2>
+    <p class="lead rv d2 mute">李昊化身“阿昊”，拍摄六支电影短片式 MV，每一支对应专辑中的一首歌。六支各自独立成篇，连起来，是同一个人的一生。</p>
+    <div class="three">
+      <div class="rv d3"><span class="tag2">类型</span><h3>一支片，一个香港故事</h3><p class="mute">兵贼、爱情、黑帮、杀手、亲情、僵尸，六种类型，各讲一个故事。</p></div>
+      <div class="rv d4"><span class="tag2">演员</span><h3>实力派同台，殿堂级对戏</h3><p class="mute">每一支邀请一位实力派演员与李昊担纲双主角，人选涵盖香港电影的殿堂级演员。</p></div>
+      <div class="rv d5"><span class="tag2">人物</span><h3>一个阿昊，从一而终</h3><p class="mute">身份、年龄、境遇一直在变，重情重义的性格从来没变。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s jd sp">
+  <div class="w">
+    <div class="lab rv">为什么是这六种</div>
+    <h2 class="rv d1">每一部港片，都映衬出一种香港精神。</h2>
+    <p class="rv d2 mute">港片曾被称为“东方荷里活”。我们选出六种最具代表性的类型，向经典致敬，再讲一个属于今天的故事。</p>
+    <div class="genres">
+      <div class="gc rv d1" style="--c:#c4352b"><h3>兵贼双雄</h3><div class="sp2">道不同，义相同</div><ul><li>《暗战》1999</li><li>《暗战2》2001</li><li>《无间道》2002</li></ul></div>
+      <div class="gc rv d2" style="--c:#86d3bd"><h3>文艺爱情</h3><div class="sp2">错过，也是一种温柔</div><ul><li>《天若有情》1990</li><li>《重庆森林》1994</li><li>《甜蜜蜜》1996</li></ul></div>
+      <div class="gc rv d3" style="--c:#d6a24a"><h3>黑帮江湖</h3><div class="sp2">一诺千金，生死不改</div><ul><li>《旺角卡门》1988</li><li>《天若有情》1990</li><li>《枪火》1999</li></ul></div>
+      <div class="gc rv d4" style="--c:#b98352"><h3>杀手枪战</h3><div class="sp2">敌人，也可以是知己</div><ul><li>《喋血双雄》1989</li><li>《堕落天使》1995</li><li>《跟踪》2007</li></ul></div>
+      <div class="gc rv d5" style="--c:#efe6d2"><h3>家庭温情</h3><div class="sp2">平凡日子里的相守</div><ul><li>《天水围的日与夜》2008</li><li>《岁月神偷》2010</li><li>《桃姐》2011</li></ul></div>
+      <div class="gc rv d6" style="--c:#7d8f86"><h3>僵尸末日</h3><div class="sp2">绝境里，把希望留给下一代</div><ul><li>《生化寿尸》1998</li><li>《僵尸先生》1985</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="s dk sp">
+  <div class="w">
+    <div class="lab rv">六支如何连成一个系列</div>
+    <h2 class="rv d1">同一个阿昊，六段人生，六个重要的人。</h2>
+    <p class="rv d2 mute">六支短片类型不同、情绪不同，每一支都能单独观看；连起来看，是同一个阿昊从少年到中年的人生。前四支是江湖岁月，一环扣一环；后两支，是江湖散去之后的日子。</p>
+    <div class="life">
+      <div class="rail"><i></i></div>
+      <div class="nodes">
+        <div class="node rv d1"><div class="dot" style="background-image:url(img/t1.jpg)"><b>壹</b></div><div class="for">兄弟</div><h3>暗号</h3><p>兵贼双雄</p></div>
+        <div class="node rv d2"><div class="dot" style="background-image:url(img/t2.jpg)"><b>贰</b></div><div class="for">初恋</div><h3>尾班车</h3><p>文艺爱情</p></div>
+        <div class="node rv d3"><div class="dot" style="background-image:url(img/t3.jpg)"><b>叁</b></div><div class="for">大嫂</div><h3>江湖再见</h3><p>黑帮江湖</p></div>
+        <div class="node rv d4"><div class="dot" style="background-image:url(img/t4.jpg)"><b>肆</b></div><div class="for">对手</div><h3>雇主</h3><p>杀手枪战</p></div>
+        <div class="node rv d5"><div class="dot" style="background-image:url(img/t5.jpg)"><b>伍</b></div><div class="for">父亲</div><h3>最后一场</h3><p>家庭温情</p></div>
+        <div class="node rv d6"><div class="dot" style="background-image:url(img/t6.jpg)"><b>陆</b></div><div class="for">一个陌生的孩子</div><h3>闭气</h3><p>僵尸末日</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s jd sp">
+  <div class="w pgrid">
+    <div>
+      <div class="lab rv">主角</div>
+      <h2 class="rv d1">阿昊：嘴硬心软的香港仔，答应了的事，拼了命也要做到。</h2>
+      <svg class="rope rv d2" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 C150 4 260 36 420 20 S700 6 860 24 S1080 30 1200 14" fill="none" stroke="#c4352b" stroke-width="4" stroke-linecap="round"/></svg>
+      <p class="rv d2">屋邨长大。父亲是老戏院的放映员，阿昊是在放映室的小窗后面，看着港片长大的。十几岁跟了大佬，从小弟做起。</p>
+      <p class="rv d3">六支短片，他的身份、年龄、境遇都在变，不变的是一个选择：在自己和别人之间，他总是选别人，然后为此付出代价。</p>
+      <p class="rv d4 mute">从跟着大佬，到守护兄弟、初恋、大嫂，面对对手，照顾父亲，最后护送一个毫无血缘的孩子。江湖散了，他才学着做一个普通人。</p>
+    </div>
+    <div class="cols">
+      <div class="rv d2"><h3 class="q">信条</h3><p>一诺千金。可以输、可以穷、可以丢脸，不能失信于人。</p></div>
+      <div class="rv d3"><h3 class="q">性格</h3><ul><li>滑头爱讲笑，跌倒先讲笑话</li><li>死要面子，宁愿自己捱</li><li>怕麻烦，却看不得人被欺负</li><li>贪小便宜，大事从不含糊</li></ul></div>
+      <div class="rv d4"><h3 class="q">缺点</h3><ul><li>冲动逞强</li><li>说不出“我爱你”“对不起”，只会做</li><li>对别人太好，对自己太差</li></ul></div>
+      <div class="rv d5"><h3 class="q">标志</h3><ul><li>口头禅“小事啦”“包喺我身上”</li><li>翻裤袋，塞钱，拍两下</li><li>爱哼粤语老歌</li><li>冻奶茶少甜，左手腕一条褪色红绳</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="s story">
+  <div class="still" style="--c:#2a1d14"><img class="kb" src="img/ep1.jpg" alt="深夜屋邨楼下一间亮灯的大排档，两个男人背对背坐着" style="--o:50% 60%" onerror="this.remove()"><span class="num">壹</span><span class="gen">兵贼双雄</span><h2 class="ttl rv">暗号</h2></div>
+  <div class="copy">
+    <p class="hook rv">同一个屋邨长大的两兄弟，一个做了差人，一个做了古惑仔，只剩小时候的暗号还连着他们。</p>
+    <p class="duo rv d1"><b>双主角：</b>阿昊 × 阿正（警察，港片前辈出演）</p>
+    <p class="body rv d2">阿昊和阿正在同一个屋邨长大，小时候常躲在阿昊父亲的放映室里看戏，用戏院的座位号做彼此的暗号。长大后，一个考进警队，一个跟了大佬。大佬筹划一单大买卖，负责此案的督察，正是阿正。一场兵贼之间的斗智由此展开：阿正步步布网，阿昊屡屡脱身，两人隔着整座城市过招，却始终没有当面相认。交易当晚，阿昊发现大佬早已设局，要在码头连同阿正一并灭口。危急关头，他在屋邨球场的广告牌上，留下了一串座位号……</p>
+    <div class="meta">
+      <div class="mleft">
+        <div class="blk rv d3"><div class="bh">香港元素</div><div class="hk"><span><b>屋邨</b>两人长大的地方，暗号写在球场广告牌上</span><span><b>大排档</b>每年生日偷偷见一面</span><span><b>老戏院</b>座位号就是暗号</span><span><b>货运码头</b>交易与灭口的现场</span></div></div>
+        <div class="blk rv d4"><div class="bh">看点</div><p class="see">兵贼斗智的猫鼠游戏：一个布网，一个钻网。全片用一串童年暗号收束，两兄弟始终不能相认，却在暗处救了彼此一命。</p></div>
+      </div>
+      <div class="blk rv d5"><div class="bh">经典参照</div><div class="refs"><figure class="pc"><img src="img/poster/az.jpg" alt="《暗战》海报"><figcaption>暗战<small>1999</small></figcaption></figure><figure class="pc"><img src="img/poster/az2.jpg" alt="《暗战2》海报"><figcaption>暗战2<small>2001</small></figcaption></figure><figure class="pc"><img src="img/poster/wjd.jpg" alt="《无间道》海报"><figcaption>无间道<small>2002</small></figcaption></figure></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="s story">
+  <div class="still" style="--c:#14302a"><img class="pan" src="img/ep2.jpg" alt="九十年代雨夜，一辆绿色双层叮叮车驶过湿漉漉的街道" onerror="this.remove()"><span class="num">贰</span><span class="gen">文艺爱情</span><h2 class="ttl rv">尾班车</h2></div>
+  <div class="copy">
+    <p class="hook rv">古惑仔每晚搭同一班尾班电车，上层同一个位置，坐着一个刚拿到律师牌的女律师。</p>
+    <p class="duo rv d1"><b>双主角：</b>阿昊 × 阿晴（新晋律师）</p>
+    <p class="body rv d2">阿晴刚拿到律师牌，每晚加班后搭尾班电车回西环；替大佬收数的阿昊，也总搭这一班。一晚，她把一叠案卷忘在座位上，阿昊捡起来，第二晚放回原位，里面夹着一张皱巴巴的戏票。从那天起，两人在上层同一个位置相遇。一个代表法律，一个活在法律之外，就像电车，只能沿着路轨前进后退，不能转弯。某晚阿晴下车，撞见阿昊在街口替兄弟出头，满身是血。她没有走开，蹲下替他止血。那一刻阿昊明白，他的世界迟早会把她拖下去。第二天起，他改搭早一班车。阿晴在尾班车上等了一个月，最后等到的，是座位上的一盒卡带，里面是他唯一一次唱给她听的歌。</p>
+    <div class="meta">
+      <div class="mleft">
+        <div class="blk rv d3"><div class="bh">香港元素</div><div class="hk"><span><b>叮叮车</b>只能前后、不能转弯，就是两人的关系</span><span><b>西环电车总站</b>她下车的那一站</span><span><b>冻柠茶</b>停站时买的两杯</span></div></div>
+        <div class="blk rv d4"><div class="bh">看点</div><p class="see">新晋律师与古惑仔，身份悬殊的两个人，只在电车上层相遇。一张戏票、一盒卡带代替了所有对白，古惑仔笨拙的温柔，换来一个没能在一起的结局。</p></div>
+      </div>
+      <div class="blk rv d5"><div class="bh">经典参照</div><div class="refs"><figure class="pc"><img src="img/poster/tryq.jpg" alt="《天若有情》海报"><figcaption>天若有情<small>1990</small></figcaption></figure><figure class="pc"><img src="img/poster/cqsl.jpg" alt="《重庆森林》海报"><figcaption>重庆森林<small>1994</small></figcaption></figure><figure class="pc"><img src="img/poster/tmm.jpg" alt="《甜蜜蜜》海报"><figcaption>甜蜜蜜<small>1996</small></figcaption></figure></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="s story">
+  <div class="still" style="--c:#1f1a26"><img class="kb" src="img/ep3.jpg" alt="九十年代夜里，大嫂在昏黄灯下替阿昊缝针" style="--o:58% 50%;object-position:58% 50%" onerror="this.remove()"><span class="num">叁</span><span class="gen">黑帮江湖</span><h2 class="ttl rv">江湖再见</h2></div>
+  <div class="copy">
+    <p class="hook rv">大佬跑路前，把大嫂交给阿昊：用命护她。他做到了，也爱上了她。</p>
+    <p class="duo rv d1"><b>双主角：</b>阿昊 × 玲姐（大嫂，港片前辈出演）</p>
+    <p class="body rv d2">买卖泡汤后，大佬被警方和对头同时追杀，连夜跑路，临走把大嫂交给阿昊一个人。阿昊带着她东躲西藏，从半山的大屋搬到大澳的棚屋，再搬到茶餐厅楼上的板间房。大嫂不是花瓶，她比谁都看得清这个江湖。一次遇袭，阿昊替她挡了一刀，她在昏黄的灯下替他缝针。社团有规矩，碰大佬的女人要受家法；两个不该靠近的人，还是越走越近。她买了两张船票，问他走不走。阿昊把她送到码头：“大佬交带落，我要送你平安。”汽笛响起，一点红光，落在大嫂背上。</p>
+    <div class="meta">
+      <div class="mleft">
+        <div class="blk rv d3"><div class="bh">香港元素</div><div class="hk"><span><b>半山大屋</b>窗外是维港夜景</span><span><b>大澳棚屋</b>第二个藏身处</span><span><b>茶餐厅板间房</b>第三个藏身处</span><span><b>码头</b>两张船票，只走了一个人</span></div></div>
+        <div class="blk rv d4"><div class="bh">看点</div><p class="see">社团大嫂与小弟的禁忌之恋。江湖规矩里，碰大佬的女人要受家法；所有感情只能藏在缝针、递烟和一次次对望里，越压抑越动人。</p></div>
+      </div>
+      <div class="blk rv d5"><div class="bh">经典参照</div><div class="refs"><figure class="pc"><img src="img/poster/qh.jpg" alt="《枪火》海报"><figcaption>枪火<small>1999</small></figcaption></figure><figure class="pc"><img src="img/poster/tryq.jpg" alt="《天若有情》海报"><figcaption>天若有情<small>1990</small></figcaption></figure><figure class="pc"><img src="img/poster/wjkm.jpg" alt="《旺角卡门》海报"><figcaption>旺角卡门<small>1988</small></figcaption></figure></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="s story">
+  <div class="still" style="--c:#2a1414"><img class="kb" src="img/ep4.jpg" alt="旧宾馆走廊里，阿昊与女杀手举枪互指" style="--o:50% 50%;object-position:50% 50%" onerror="this.remove()"><span class="num">肆</span><span class="gen">杀手枪战</span><h2 class="ttl rv">雇主</h2></div>
+  <div class="copy">
+    <p class="hook rv">一个从不失手的女杀手，接了一单杀大嫂的生意；阿昊要赶在她动手之前，先找到她。</p>
+    <p class="duo rv d1"><b>双主角：</b>阿昊 × 阿凤（杀手，港片前辈出演）</p>
+    <p class="body rv d2">红点来自杀手阿凤。对头出钱买大嫂的命，她收钱办事，不问原因，从不失手。阿昊带大嫂躲进庙街一间旧宾馆，然后不等她来，反过来去找她：从一颗弹壳、一家雨伞店、一部公共电话一路追。盂兰节的夜里，街上烧着衣纸，两人在烟雾里互相跟踪，几次擦肩而过。终于在宾馆走廊正面相遇，枪口对着枪口，谁也杀不了谁。阿凤发现雇主给的资料全是假的：真正出钱的，是跑路的大佬本人。他怀疑大嫂和阿昊有私情，要一石二鸟。两人背靠背，在街坊搭起的神功戏棚里迎战大佬派来的人，锣鼓声盖过了枪声。天亮后，大嫂上了去澳门的船，阿凤消失在人群里。阿昊一个人站在码头，他拼了命守的义气，原来从一开始就不在了。</p>
+    <div class="meta">
+      <div class="mleft">
+        <div class="blk rv d3"><div class="bh">香港元素</div><div class="hk"><span><b>庙街</b>藏身的旧宾馆</span><span><b>盂兰节</b>烧衣纸的烟雾里互相跟踪</span><span><b>神功戏棚</b>锣鼓声里的最后一战</span><span><b>港澳码头</b>大嫂离开香港</span></div></div>
+        <div class="blk rv d4"><div class="bh">看点</div><p class="see">宿敌变知己：两个人从互相跟踪到枪口对枪口，再到背靠背开枪。神功戏棚里锣鼓盖过枪声，是全系列最硬的一场动作戏。不谈情，只惺惺相惜。</p></div>
+      </div>
+      <div class="blk rv d5"><div class="bh">经典参照</div><div class="refs"><figure class="pc"><img src="img/poster/dxsx.jpg" alt="《喋血双雄》海报"><figcaption>喋血双雄<small>1989</small></figcaption></figure><figure class="pc"><img src="img/poster/gz.jpg" alt="《跟踪》海报"><figcaption>跟踪<small>2007</small></figcaption></figure><figure class="pc"><img src="img/poster/dlts.jpg" alt="《堕落天使》海报"><figcaption>堕落天使<small>1995</small></figcaption></figure></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="s story">
+  <div class="still" style="--c:#2b2316"><img class="kbi" src="img/ep5.jpg" alt="空荡荡的老戏院里，阿昊和父亲并肩坐着看银幕" style="--o:42% 60%;object-position:42% 60%"><span class="num">伍</span><span class="gen">家庭温情</span><h2 class="ttl rv">最后一场</h2></div>
+  <div class="copy">
+    <p class="hook rv">父亲已经认不出他，却还记得儿子小时候最爱看哪一部戏。</p>
+    <p class="duo rv d1"><b>双主角：</b>阿昊 × 父亲（老放映员，港片前辈出演）</p>
+    <p class="body rv d2">江湖散后，阿昊回到屋邨照顾父亲。父亲做了一辈子戏院放映员，如今患了认知障碍，认不出儿子，有时把阿昊当成戏里的人，叫他“大侠”。阿昊翻出父亲年轻时写下的愿望：带老婆再去一次浅水湾，在山顶看一次夜景，还一笔欠了几十年的人情，再放一场戏。他用江湖上学来的那一套去完成：借车、求人、讨人情，也第一次学着低头。父亲的病一天比一天重，最后一个愿望，是在早已结业的旧戏院再放一场。阿昊求遍旧兄弟，修好了放映机。父亲熟练地上片，放的是阿昊小时候最爱看的那部戏；那些年，父亲总带着他在放映室里看电影。片子还在转，父亲靠在放映机旁，安静地睡去，再没有醒来。他忘了眼前的人是谁，却一直记得儿子喜欢什么。</p>
+    <div class="meta">
+      <div class="mleft">
+        <div class="blk rv d3"><div class="bh">香港元素</div><div class="hk"><span><b>浅水湾</b>父母当年拍拖的地方</span><span><b>太平山顶</b>父亲想再看一次的夜景</span><span><b>旧戏院</b>父亲人生的最后一场戏</span><span><b>冻奶茶</b>父亲每天的那一杯</span></div></div>
+        <div class="blk rv d4"><div class="bh">看点</div><p class="see">系列最温柔的一支：一个古惑仔学着照顾老人。一场只有两个观众的电影，是父亲留给儿子的最后一场戏。</p></div>
+      </div>
+      <div class="blk rv d5"><div class="bh">经典参照</div><div class="refs"><figure class="pc"><img src="img/poster/tsw.jpg" alt="《天水围的日与夜》海报"><figcaption>天水围的日与夜<small>2008</small></figcaption></figure><figure class="pc"><img src="img/poster/syst.jpg" alt="《岁月神偷》海报"><figcaption>岁月神偷<small>2010</small></figcaption></figure><figure class="pc"><img src="img/poster/tj.jpg" alt="《桃姐》海报"><figcaption>桃姐<small>2011</small></figcaption></figure></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="s story">
+  <div class="still" style="--c:#1a2420"><img class="kb" src="img/ep6.jpg" alt="僵尸围城的街道上，阿昊背着小女孩闭气逃亡" style="--o:66% 50%;object-position:66% 50%" onerror="this.remove()"><span class="num">陆</span><span class="gen">僵尸末日</span><h2 class="ttl rv">闭气</h2></div>
+  <div class="copy">
+    <p class="hook rv">江湖没了，阿昊不知道怎样做一个普通人；直到僵尸病毒席卷全城，他要把一个陌生的小女孩，送到安全的地方。</p>
+    <p class="duo rv d1"><b>双主角：</b>阿昊 × 小桃（小女孩）</p>
+    <p class="body rv d2">社团散了，兄弟各自转行，阿昊每天坐在老地方喝奶茶，不知道明天要做什么。楼下总在等妈妈下班的小女孩小桃，常来蹭他的菠萝油。一夜之间，僵尸病毒席卷全城。僵尸看不见，只循着呼吸声追人。阿昊想起小时候在放映室看的僵尸片：糯米、八卦镜、红绳，还有最管用的一招，闭气。他教小桃闭气，两个人穿过空城，经过停在路中间的叮叮车、熄了灯的茶餐厅。古惑仔那一套本事，太平日子里没人要，这时却刚好用得上；小桃教他的，是普通人怎样过日子。最后一班船，只剩一个位置。阿昊把小桃抱上船，把手腕上的红绳绑在她手上，转身，闭气，走回城里。</p>
+    <div class="meta">
+      <div class="mleft">
+        <div class="blk rv d3"><div class="bh">香港元素</div><div class="hk"><span><b>僵尸片的老法宝</b>糯米、八卦镜、闭气，拿来对付僵尸病毒</span><span><b>叮叮车</b>停在路中间的逃亡路标</span><span><b>茶餐厅</b>菠萝油与奶茶</span><span><b>天星码头</b>最后一班船</span></div></div>
+        <div class="blk rv d4"><div class="bh">看点</div><p class="see">用老港片的土办法对付僵尸病毒，熟悉又新鲜。一大一小的逃亡，不是父女，胜似父女；最后一班船，他把唯一的位置留给了孩子。</p></div>
+      </div>
+      <div class="blk rv d5"><div class="bh">经典参照</div><div class="refs"><figure class="pc"><img src="img/poster/shss.jpg" alt="《生化寿尸》海报"><figcaption>生化寿尸<small>1998</small></figcaption></figure><figure class="pc"><img src="img/poster/zom.jpg" alt="《僵尸先生》海报"><figcaption>僵尸先生<small>1985</small></figcaption></figure></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="s closing">
+  <div class="filmrow rv" aria-hidden="true"><i style="background-image:url(img/t1.jpg)"></i><i style="background-image:url(img/t2.jpg)"></i><i style="background-image:url(img/t3.jpg)"></i><i style="background-image:url(img/t4.jpg)"></i><i style="background-image:url(img/t5.jpg)"></i><i style="background-image:url(img/t6.jpg)"></i></div>
+  <h1 class="rv d1">《一格》</h1>
+  <p class="lead rv d2" style="margin-top:1em;text-align:center">每一格菲林，都装着一代人对香港的记忆。<br>就像李昊用这张专辑，把港乐继续唱下去。</p>
+  <p class="rv d3 q lead">下一格，想请你入镜。</p>
+</section>
+
+</main>
+<nav class="nav" aria-label="翻页"><button id="pv" aria-label="上一页">‹</button><span id="cnt">1 / 13</span><button id="nx" aria-label="下一页">›</button></nav>
+<script>
+{
+const words=['兵贼双雄','暗号','文艺爱情','尾班车','黑帮江湖','江湖再见','杀手枪战','雇主','家庭温情','最后一场','僵尸末日','闭气'];
+document.getElementById('reel').innerHTML=words.concat(words).map(w=>'<span>'+w+'</span>').join('');
+const deck=document.getElementById('deck'),S=[...deck.querySelectorAll('.s')],cnt=document.getElementById('cnt');
+let cur=0;
+const go=i=>{i=Math.max(0,Math.min(S.length-1,i));deck.scrollTo({left:S[i].offsetLeft,behavior:'smooth'});};
+const io=new IntersectionObserver(es=>{es.forEach(e=>{
+  if(e.isIntersecting&&e.intersectionRatio>=.55){cur=S.indexOf(e.target);e.target.classList.add('on');cnt.textContent=(cur+1)+' / '+S.length;}
+  else if(!e.isIntersecting){e.target.classList.remove('on');}
+});},{root:deck,threshold:[0,.55]});
+S.forEach(s=>io.observe(s));
+document.getElementById('pv').addEventListener('click',()=>go(cur-1));
+document.getElementById('nx').addEventListener('click',()=>go(cur+1));
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1);}
+});
+cnt.textContent='1 / '+S.length;
+const fromHash=()=>{const n=parseInt(location.hash.slice(1),10);if(n>=1&&n<=S.length){deck.scrollTo({left:S[n-1].offsetLeft,behavior:'instant'});S[n-1].classList.add('on');cur=n-1;cnt.textContent=n+' / '+S.length;}};
+fromHash();addEventListener('hashchange',fromHash);
+}
+</script>
+</body>
+</html>
