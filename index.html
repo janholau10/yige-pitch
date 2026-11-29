@@ -177,6 +177,7 @@ p{margin:0 0 .85em;max-width:36em}
 .rope path{stroke-dasharray:1400}
 .s.on .rope path{animation:draw 2.4s ease-out .3s both}
 @keyframes draw{from{stroke-dashoffset:1400}}
+.still{isolation:isolate}.still img{z-index:0}.still .num,.still .gen,.still .ttl{transform:translateZ(0);will-change:transform,opacity;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 @media (max-height:620px) and (orientation:landscape){.s,.copy{align-content:start}.s.closing{align-content:start}.copy{padding-top:28px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.s:not(.on) .rv{opacity:1}}
 @media(max-width:1100px){.genres{grid-template-columns:repeat(3,minmax(0,1fr))}}
